@@ -6,7 +6,7 @@
 
 `git checkout rm-template`
 
-Open **azuredeploy.parameters.json** file and edit line 6. Set some custom value of the parameter avanadeAppEnvironment. The value should be unique among learners.
+Open **azuredeploy.parameters.json** file and edit line 6. Set some custom value of the parameter avanadeAppEnvironment. The parameter should be at least 3 characters long. The value should be unique among learners, perhaps you can use your nickname.
 
 ![Code](https://image.ibb.co/bResCn/code.png)
 
@@ -18,10 +18,16 @@ Type:
 
 `az login`
 
-Provide your credentials and continue. Now, allow untrusted script to be run:
-
-`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
+Provide your credentials and continue.
 
 Run template deployment:
 
 `.\deploy.ps1 -ResourceGroupLocation "westeurope" -UploadArtifacts`
+
+The script should run and new resource groups should be created. One contains script files, the other the resources.
+
+## Obstacles
+
+In case of Powershell execution policy error, allow untrusted script to be run:
+
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
