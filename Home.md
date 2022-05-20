@@ -4,11 +4,11 @@ Welcome to Azure PaaS Workshop.
 
 [Before You Begin](https://github.com/krzysiek861/AvanadeWorkshop/wiki/Before-You-Begin)
 
-[Part I: Azure Resource Manager](https://github.com/micklpl/AvanadeWorkshop/wiki/Azure-Resource-Manager)
+[Part I: Azure Resource Manager](https://github.com/krzysiek861/AvanadeWorkshop/wiki/Azure-Resource-Manager)
 
-[Part II: Web Apps](https://github.com/micklpl/AvanadeWorkshop/wiki/Web-Apps)
+[Part II: Web Apps](https://github.com/krzysiek861/AvanadeWorkshop/wiki/Web-Apps)
 
-[Part III: Azure Storage](https://github.com/micklpl/AvanadeWorkshop/wiki/Azure-Storage)
+[Part III: Azure Storage](https://github.com/krzysiek861/AvanadeWorkshop/wiki/Azure-Storage)
 
-[Part IV: Service Bus](https://github.com/micklpl/AvanadeWorkshop/wiki/Service-Bus)
+[Part IV: Service Bus](https://github.com/krzysiek861/AvanadeWorkshop/wiki/Service-Bus)
 
