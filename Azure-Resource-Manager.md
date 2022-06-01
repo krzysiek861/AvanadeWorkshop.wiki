@@ -19,11 +19,14 @@ Type:
 `az login`
 
 Provide your credentials and continue.
+
 Check if you have more than one subscription:
+
 `az account list --output table`
 ![List of subscriptions](https://i.ibb.co/wNgSLmc/az-list.png)
 
 If so, then select one you wish to use:
+
 `az account set --subscription <subscription_id>`
 
 Run template deployment:
