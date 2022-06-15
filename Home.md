@@ -12,6 +12,8 @@
 
 [Part IV: Service Bus](https://github.com/krzysiek861/AvanadeWorkshop/wiki/Service-Bus)
 
+[Part V: Logic Apps](https://github.com/krzysiek861/AvanadeWorkshop/wiki/Logic-Apps)
+
 ## Shoutout
 
 This version of the workshop is based on the intial version, that could be found here: https://github.com/micklpl/avanade-azure-workshop.
