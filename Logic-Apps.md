@@ -1,1 +1,113 @@
-aaa
+## Available tags
+`logic-apps`
+
+## Configure Sendgrid.
+
+Get the key.
+Create a template.
+Add to the Key Vault.
+
+## Azure Logic Apps consume message
+
+`git checkout service-bus-process-message`
+
+Add this code to **Topics** project, Functions.cs
+
+        private const string NewsletterTriggerName = "Newsletter";
+
+        public async Task ProcessNewsletter([ServiceBusTrigger(NewsletterTriggerName, SubscriptionName)] BrokeredMessage message, TextWriter textWriter)
+        {
+            await ProcessMessage(textWriter, new BaseMessageModel(), async (scope, model) =>
+            {
+                var newsletterService = scope.Resolve<NewsletterService>();
+                await newsletterService.SendNewsletter();
+            });
+        }
+
+Go to Portal Azure and add a new resource of the type of **Logic App**.
+
+![](https://i.ibb.co/xYcF6Fd/add-logic-app.png)
+
+Choose recurring trigger.
+
+![](https://i.ibb.co/pxs32kC/start-with.png)
+
+Set the frequency of the trigger.
+
+![](https://i.ibb.co/G7ZGW5S/set-trigger.png)
+
+Add another step which sends a message to the Service Bus.
+
+![](https://i.ibb.co/xMy24XG/send-message.png)
+
+Add **Content** parameter and set some value there.
+
+![](https://i.ibb.co/FJrCyrs/send-message-content.png)
+
+Test connection by running the trigger manually or wait for it. Open Web Jobs logs to check if the message has arrived.
+
+## Azure Logic Apps send email
+
+Open SendgridService in Services. Put your email and the template id.
+
+    public class SendgridService
+    {
+        private readonly PlayersService _playersService;
+
+        public SendgridService(PlayersService playersService)
+        {
+            _playersService = playersService;
+        }
+
+        public async Task<HttpStatusCode> SendEmail()
+        {
+            var apiKey = GlobalSecrets.SendgridApiKey;
+            var client = new SendGridClient(apiKey);
+            var from = new EmailAddress("from@example.com", "From Name");
+            var to = new EmailAddress("to@example.com", "To Name");
+            var templateId = "";
+
+            var playerDetails = _playersService.GetRandomPlayerDetails();
+            var msg = MailHelper.CreateSingleTemplateEmail(from, to, templateId,
+                new
+                {
+                    fullName = playerDetails.FullName,
+                    imageUrl = playerDetails.Images.FirstOrDefault(),
+                    position = playerDetails.Position,
+                    number = playerDetails.Number
+                });
+            msg.Subject = $"Player Card: {playerDetails.FullName}";
+
+            var response = await client.SendEmailAsync(msg);
+
+            return response.StatusCode;
+        }
+    }
+
+Create NewsletterService in BusinessLogic.
+
+    public class NewsletterService
+    {
+        private readonly SendgridService _sendgridService;
+
+        public NewsletterService(SendgridService sendgridService)
+        {
+            _sendgridService = sendgridService;
+        }
+
+        public async Task SendNewsletter()
+        {
+            await _sendgridService.SendEmail();
+        }
+    }
+
+Register new services in Autofac for both, **WepApp** and **Topics**. Look for Global.asax.cs and IocConfig.cs files.
+
+            builder.RegisterType<GamesService>();
+            builder.RegisterType<TeamsService>();
+            builder.RegisterType<PlayersService>();
+            builder.RegisterType<SendgridService>();
+            builder.RegisterType<NewsletterService>();
+            builder.RegisterType<TeamsRepository>();
+            builder.RegisterType<ImagesService>();
+            builder.RegisterType<BinaryFilesRepository>();
