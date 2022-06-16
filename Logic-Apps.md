@@ -3,6 +3,12 @@
 
 ## Configure Sendgrid.
 
+Go to the Sendgrid resource and click "Configure Account now".
+
+![](https://i.ibb.co/4YdRD5V/send1.png)
+
+In case you see an error that says you need administrator approval, then ...
+
 Get the key.
 Create a template.
 Add to the Key Vault.
