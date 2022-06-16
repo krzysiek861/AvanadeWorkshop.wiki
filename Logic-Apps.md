@@ -15,6 +15,18 @@ Create a single sender, you should receive a verification e-mail. Once you get i
 
 ![Email](https://i.ibb.co/F7JRgHH/send3.png)
 
+Now obtain an API Key, go to API Keys and click "Create API Key".
+
+![API Key](https://i.ibb.co/5YBzdWp/send4.png)
+
+Put any name of the key, you can select "Full Access", click "Create & View".
+
+![](https://i.ibb.co/Bzwyppk/send5.png)
+
+You should see the key now, please make sure you have copied it, there will be no chance to see it again!
+
+
+
 Get the key.
 Create a template.
 Add to the Key Vault.
