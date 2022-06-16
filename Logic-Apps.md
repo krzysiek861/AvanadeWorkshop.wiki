@@ -7,7 +7,13 @@ Go to the Sendgrid resource and click "Configure Account now".
 
 ![Configure account](https://i.ibb.co/4YdRD5V/send1.png)
 
-In case you see an error that says you need administrator approval, then ...
+In case you see an error that says you need administrator approval, then open a new window in Accenture contex and login. You should finally see Sendgrid's landing page.
+
+![Landing page](https://i.ibb.co/rwFbTpq/send2.png)
+
+Create a single sender, you should receive a verification e-mail. Once you get it, click the "Verify Single Sender" button.
+
+![Email](https://i.ibb.co/F7JRgHH/send3.png)
 
 Get the key.
 Create a template.
