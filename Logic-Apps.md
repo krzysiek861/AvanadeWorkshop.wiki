@@ -33,7 +33,9 @@ Create a new secret and call it: "sendgridApiKey". We use this name in the app, 
 
 Last step in the part is to create a Sendgrid template.
 
-## Azure Logic Apps consume message
+TODO
+
+## Consume message and send an email
 
 Add this code to **Topics** project, Functions.cs
 
@@ -47,43 +49,6 @@ Add this code to **Topics** project, Functions.cs
                 await newsletterService.SendNewsletter();
             });
         }
-
-Go to Portal Azure and add a new resource.
-
-![](https://i.ibb.co/m8y5yLG/Create1.png)
-
-Select the type **Logic App**.
-
-![](https://i.ibb.co/DQXJhM4/Create2.png)
-
-Fill in the unique name, select the right region and the plan.
-
-![](https://i.ibb.co/BCbQt82/Create3.png)
-
-Create a new workflow. Set stateful type.
-
-![](https://i.ibb.co/3FhzPHD/Work1.png)
-
-We will you visual designer to add steps to the workflow. Click "Get started".
-
-![](https://i.ibb.co/9NBPYHK/Work2.png)
-
-The workflow will be run every 2 minutes, to do so, we need add a trigger that will schedule each run.
-
-![](https://i.ibb.co/BN1H4P7/Work3.png)
-![](https://i.ibb.co/G0KZfSR/Work4.png)
-
-Add another step which sends a message to the Service Bus.
-
-![](https://i.ibb.co/xMy24XG/send-message.png)
-
-Add **Content** parameter and set some value there.
-
-![](https://i.ibb.co/FJrCyrs/send-message-content.png)
-
-Test connection by running the trigger manually or wait for it. Open Web Jobs logs to check if the message has arrived.
-
-## Azure Logic Apps send email
 
 Open SendgridService in Services. Put your email and the template id.
 
@@ -148,3 +113,47 @@ Register new services in Autofac for both, **WepApp** and **Topics**. Look for G
             builder.RegisterType<TeamsRepository>();
             builder.RegisterType<ImagesService>();
             builder.RegisterType<BinaryFilesRepository>();
+
+Redeploy the app.
+
+## Create Azure Logic App
+
+Go to Portal Azure and add a new resource.
+
+![](https://i.ibb.co/m8y5yLG/Create1.png)
+
+Select the type **Logic App**.
+
+![](https://i.ibb.co/DQXJhM4/Create2.png)
+
+Fill in the unique name, select the right region and the plan.
+
+![](https://i.ibb.co/BCbQt82/Create3.png)
+
+Create a new workflow. Set stateful type.
+
+![](https://i.ibb.co/3FhzPHD/Work1.png)
+
+We will use visual designer to add steps to the workflow. Click "Get started".
+
+![](https://i.ibb.co/9NBPYHK/Work2.png)
+
+Add a trigger that will schedule each run.
+
+![](https://i.ibb.co/BN1H4P7/Work3.png)
+
+The workflow will be run every 2 minutes (you can set any other interval).
+
+![](https://i.ibb.co/G0KZfSR/Work4.png)
+
+Add another step which sends a message to the Service Bus.
+
+![](https://i.ibb.co/K0LwnN2/Work6.png)
+
+Set the correct topic name and add **Content** parameter and set some value there.
+
+![](https://i.ibb.co/xFLzPDh/Work7.png)
+
+Test connection by running the trigger manually or wait for it. Open Web Jobs logs to check if the message has arrived.
+
+![Run history](https://i.ibb.co/mHWywgR/Run-History.png)
