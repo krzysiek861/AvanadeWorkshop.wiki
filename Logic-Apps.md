@@ -35,8 +35,6 @@ Last step in the part is to create a Sendgrid template.
 
 ## Azure Logic Apps consume message
 
-`git checkout service-bus-process-message`
-
 Add this code to **Topics** project, Functions.cs
 
         private const string NewsletterTriggerName = "Newsletter";
@@ -50,17 +48,30 @@ Add this code to **Topics** project, Functions.cs
             });
         }
 
-Go to Portal Azure and add a new resource of the type of **Logic App**.
+Go to Portal Azure and add a new resource.
 
-![](https://i.ibb.co/xYcF6Fd/add-logic-app.png)
+![](https://i.ibb.co/m8y5yLG/Create1.png)
 
-Choose recurring trigger.
+Select the type **Logic App**.
 
-![](https://i.ibb.co/pxs32kC/start-with.png)
+![](https://i.ibb.co/DQXJhM4/Create2.png)
 
-Set the frequency of the trigger.
+Fill in the unique name, select the right region and the plan.
 
-![](https://i.ibb.co/G7ZGW5S/set-trigger.png)
+![](https://i.ibb.co/BCbQt82/Create3.png)
+
+Create a new workflow. Set stateful type.
+
+![](https://i.ibb.co/3FhzPHD/Work1.png)
+
+We will you visual designer to add steps to the workflow. Click "Get started".
+
+![](https://i.ibb.co/9NBPYHK/Work2.png)
+
+The workflow will be run every 2 minutes, to do so, we need add a trigger that will schedule each run.
+
+![](https://i.ibb.co/BN1H4P7/Work3.png)
+![](https://i.ibb.co/G0KZfSR/Work4.png)
 
 Add another step which sends a message to the Service Bus.
 
