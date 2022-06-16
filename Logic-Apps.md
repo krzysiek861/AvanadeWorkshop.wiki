@@ -6,7 +6,6 @@
 Go to the Sendgrid resource and click "Configure Account now".
 
 ![Configure account](https://i.ibb.co/4YdRD5V/send1.png)
-![List of subscriptions](https://i.ibb.co/wNgSLmc/az-list.png)
 
 In case you see an error that says you need administrator approval, then ...
 
