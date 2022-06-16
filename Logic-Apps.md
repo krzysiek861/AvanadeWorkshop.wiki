@@ -19,15 +19,15 @@ Now obtain an API Key, go to API Keys and click "Create API Key".
 
 ![API Key](https://i.ibb.co/5YBzdWp/send4.png)
 
-Put any name of the key, you can select "Full Access", click "Create & View". You should see the key now, please make sure you have copied it, there will be no chance to see it again!
+Put any name of the key, you can select "Full Access", and click "Create & View". You should see the key now, please make sure you have copied it, there will be no chance to see it again!
 
 ![](https://i.ibb.co/Bzwyppk/send5.png)
 
-Let's save the key, so go to the Key Vault. The Key Vault resource is located in your Resource Group. When you open it, find "Secrets".
+Let's save the key in the Key Vault. The Key Vault resource is located in your Resource Group. When you open it, find "Secrets".
 
 ![](https://i.ibb.co/wpBYckw/kv1.png)
 
-Create a new secret a call it: "sendgridApiKey". We use this name in the app, so we want to name exactly: "sendgridApiKey". Save it and check if the list of secrets is just like in the picture below.
+Create a new secret and call it: "sendgridApiKey". We use this name in the app, so we want to name exactly: "sendgridApiKey". Save it and check if the list of secrets is just like in the picture below.
 
 ![](https://i.ibb.co/8P6vLKZ/kv2.png)
 
