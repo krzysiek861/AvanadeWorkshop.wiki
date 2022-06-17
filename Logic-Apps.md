@@ -128,20 +128,15 @@ Select the type **Logic App**.
 
 Fill in the unique name, select the right region and the plan.
 
-![](https://i.ibb.co/BCbQt82/Create3.png)
 ![](https://i.ibb.co/TLhrtHh/logicapp1.png)
 
-We will use visual designer to add steps to the workflow. Click "Get started".
+Click "Review and Create" and then "Create". When the resource is created, you can click "Go to resource".
 
-![](https://i.ibb.co/9NBPYHK/Work2.png)
+![](https://i.ibb.co/pLzPch3/logicapp2.png)
 
-Create a new workflow. Set stateful type.
+We will use visual designer to add steps to the workflow. Click "Recurrence".
 
-![](https://i.ibb.co/3FhzPHD/Work1.png)
-
-Add a trigger that will schedule each run.
-
-![](https://i.ibb.co/BN1H4P7/Work3.png)
+![](https://i.ibb.co/y0t5nvQ/logicapp3.png)
 
 The workflow will be run every 2 minutes (you can set any other interval).
 
