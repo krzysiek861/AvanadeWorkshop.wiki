@@ -50,7 +50,7 @@ Add this code to **Topics** project, Functions.cs
             });
         }
 
-Open SendgridService in Services. Put your email and the template id.
+Open **SendgridService** from Services directory. Put your email (from and to) and the template id.
 
     public class SendgridService
     {
