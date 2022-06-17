@@ -129,14 +129,15 @@ Select the type **Logic App**.
 Fill in the unique name, select the right region and the plan.
 
 ![](https://i.ibb.co/BCbQt82/Create3.png)
-
-Create a new workflow. Set stateful type.
-
-![](https://i.ibb.co/3FhzPHD/Work1.png)
+![](https://i.ibb.co/TLhrtHh/logicapp1.png)
 
 We will use visual designer to add steps to the workflow. Click "Get started".
 
 ![](https://i.ibb.co/9NBPYHK/Work2.png)
+
+Create a new workflow. Set stateful type.
+
+![](https://i.ibb.co/3FhzPHD/Work1.png)
 
 Add a trigger that will schedule each run.
 
