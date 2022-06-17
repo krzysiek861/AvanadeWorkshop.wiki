@@ -144,12 +144,12 @@ The workflow will be run every 2 minutes (you can set any other interval).
 
 Add another step which sends a message to the Service Bus.
 
-![](https://i.ibb.co/K0LwnN2/Work6.png)
+![](https://i.ibb.co/zSJP8sz/logicapp4.png)
 
 Set the correct topic name and add **Content** parameter and set some value there.
 
-![](https://i.ibb.co/xFLzPDh/Work7.png)
+![](https://i.ibb.co/8skGjPx/logicapp5.png)
 
-Test connection by running the trigger manually or wait for it. Open Web Jobs logs to check if the message has arrived.
+Save changes. Test connection by running the trigger manually or wait for it. Open Web Jobs logs to check if the message has arrived.
 
 ![Run history](https://i.ibb.co/mHWywgR/Run-History.png)
