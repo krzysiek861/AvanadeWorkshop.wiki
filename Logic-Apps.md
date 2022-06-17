@@ -152,4 +152,9 @@ Set the correct topic name and add **Content** parameter and set some value ther
 
 Save changes. Test connection by running the trigger manually or wait for it. Open Web Jobs logs to check if the message has arrived.
 
-![Run history](https://i.ibb.co/mHWywgR/Run-History.png)
+![Run history](https://i.ibb.co/yhPLtzf/logicapp6.png)
+
+You can always check web job logs. Open web app and find **WebJobs**. Click **Logs**.
+
+![](https://i.ibb.co/gTY6gt8/webjob1.png)
+
