@@ -36,6 +36,12 @@ Run template deployment:
 
 The script should run and new resource groups should be created. One contains script files, the other the resources.
 
+Once deployment is finished, review all the resources in the [Azure Portal](https://portal.azure.com).
+
+Go to the KeyVault resource and save it's URL to use in the next section.
+![](https://user-images.githubusercontent.com/7040799/174671785-b5f38d44-a8fe-47b1-8489-800422ea46b4.PNG)
+
+
 ## Obstacles
 
 In case of Powershell execution policy error, allow untrusted script to be run:
