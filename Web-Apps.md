@@ -7,13 +7,14 @@
 
 ## Deployment
 
-`git checkout web-app-deployment`
+In the Visual Studio 2022 right click the WebApp project and select "Publish..." option. Follow the configuration wizard to generate your publish profile.
 
-Click **Get Publish Profile** on App Service Overview tab. This will start `yourAppName.PublishSettings` file download. ![](https://image.ibb.co/dppohn/image.png)
+![](https://user-images.githubusercontent.com/7040799/174670123-c004272c-fa4b-4e67-bdd4-c5c510e4f226.png)
+![](https://user-images.githubusercontent.com/7040799/174670125-d4b4abfe-dec5-4b40-baa1-7e5fdbde3829.png)
+![](https://user-images.githubusercontent.com/7040799/174670129-cc0eabc1-a31e-4db6-ab0e-83f4eeade848.png)
+![](https://user-images.githubusercontent.com/7040799/174670131-a97bfa27-f6a6-4308-8aa7-9e93856880c2.png)
 
-In Visual Studio right click on ASP.NET MVC project and select `Publish` option. Choose `Import` or `Import Profile` in VS2017 option and select file. Click `Publish` in the last step.
-
-You should be able to browse your application deployed on azurewebsites.net domain. In case of failure, turn off custom errors by adding `<customErrors mode="Off"/>` to `<system.web>` section.
+When you are finished, click **Publish** button at the top right corner. After a while it should open web browser with the app you just deployed.
 
 ## Alerts
 
