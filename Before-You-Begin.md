@@ -8,6 +8,12 @@ Enter [Credit For Visual Studio Subscribers](https://azure.microsoft.com/en-us/p
 
 You need Visual Studio 2022 with [Azure SDK](https://azure.microsoft.com/en-us/downloads/) installed.
 
+## Azure Active Directory
+
+Follow the instructions in the video below to create your AAD and transfer your subscription to that tenant. (Use Avanade credentials)
+
+[Create AAD and move Subscription](https://web.microsoftstream.com/video/f01629fd-398b-4ee9-8840-68748342a385?list=studio)
+
 ## What else do I need?
 
 We prepared Powershell deployment script that runs some [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli) commands.
