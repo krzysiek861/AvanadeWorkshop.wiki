@@ -31,9 +31,67 @@ Create a new secret and call it: "sendgridApiKey". We use this name in the app, 
 
 ![](https://i.ibb.co/8P6vLKZ/kv2.png)
 
-Last step in the part is to create a Sendgrid template.
+Last step in the part is to create a Sendgrid template. Under Email API -> Dynamic Template section select "Create a Dynamic Template" and provide the template name.
 
-TODO
+![](https://i.ibb.co/c6RtmzQ/dt1.png)
+
+Then select "Add version". From the design selection choose **Blank Template** and as a editor we pick **Code Editor**.
+
+![](https://i.ibb.co/wRK2zys/dt2.png)
+
+Replace default HTML code with the following:
+
+	<html>
+	<head>
+	  <title>Player Card: {{fullName}}</title>
+	  <style>
+		body {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.card {
+		  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+		  transition: 0.3s;
+		  width: 250px;
+		  
+		}
+		.card:hover {
+		  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+		}
+		.container {
+		  padding: 2px 16px;
+		}
+		img {
+			object-fit: fill;
+			background: blue;
+			width: 250px;
+			height: 200px
+		}
+	  </style>
+	</head>
+	<body>
+		<div class="card">
+			<img src="{{{ imageUrl }}}" alt="Avatar">
+			<div class="container">
+				<h4><b>{{ fullName }}</b></h4>
+				<p>Position: {{position}}</p>
+				<p>Number: {{number}}</p>
+			</div>
+		</div>
+	</body>
+	</html>
+
+In order to preview your template you can also add the following json to the **Test Data** tab:
+
+	{
+		"fullName": "John Doe",
+		"imageUrl": "https://th.bing.com/th/id/R.3f28b642568815dd3ddd79ad2238be92?rik=v6pQnCJSQ0%2fXUA&pid=ImgRaw&r=0",
+		"position": "MF",
+		"number": 10
+	}
+
+**Remember to save your changes!** You've probably noticed the template id displayed under your template details. Save that to use in the next step.
 
 ## Consume message and send an email
 
@@ -50,7 +108,7 @@ Add this code to **Topics** project, Functions.cs
             });
         }
 
-Open **SendgridService** from Services directory. Put your email (from and to) and the template id.
+Open **SendgridService** from Services directory. Put your email (from and to) and the template id (mentioned in previous step).
 
     public class SendgridService
     {
