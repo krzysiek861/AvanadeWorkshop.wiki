@@ -10,7 +10,7 @@ You need Visual Studio 2022 with [Azure SDK](https://azure.microsoft.com/en-us/d
 
 ## Azure Active Directory
 
-Follow the instructions in the video below to create your AAD and transfer your subscription to that tenant. (Use Avanade credentials)
+Follow the instructions in the video below to create your AAD and transfer your subscription to that tenant. (Use Avanade credentials to see the video).
 
 [Create AAD and move Subscription](https://web.microsoftstream.com/video/f01629fd-398b-4ee9-8840-68748342a385?list=studio)
 
