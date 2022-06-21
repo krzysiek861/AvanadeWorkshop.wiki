@@ -5,33 +5,46 @@
 
 `git checkout storage-add-data-to-tables`
 
-Add **WindowsAzure.Storage** NuGet to **WebApp** project.
+Add **Azure.Data.Tables** NuGet to **WebApp** project.
 
-![](https://image.ibb.co/fVdC2n/image.png)
+![](https://user-images.githubusercontent.com/7040799/174881517-215ce552-f30f-466d-8788-024b96613beb.PNG)
+
 
 `Open Models/Table Storage Models` folder in WebApp and add following classes:
 
 
-     public class TeamEntity : TableEntity
+     public class TeamEntity : ITableEntity
      {
-       public TeamEntity()
-       {
+        public TeamEntity()
+        {
 
-       }
-       public TeamEntity(string partition, string id)
-       {
-           PartitionKey = partition;
-           RowKey = id;
-       }
-       public string Group { get; set; }
-       public string Name { get; set; }
-       public string Url { get; set; }
-       public string Flag { get; set; }
-       public int Points { get; set; }
+        }
+
+        public TeamEntity(string partition, string id)
+        {
+            PartitionKey = partition;
+            RowKey = id;
+        }
+
+        public string Group { get; set; }
+        public string Name { get; set; }
+        public string Url { get; set; }
+        public string Flag { get; set; }
+        public int Games { get; set; }
+        public int Points { get; set; }
+        public string PartitionKey { get; set; }
+        public string RowKey { get; set; }
+        public DateTimeOffset? Timestamp { get; set; }
+        public ETag ETag { get; set; }
     }
 
-    public class PlayerEntity : TableEntity
+    public class PlayerEntity : ITableEntity
     {
+        public PlayerEntity()
+        {
+
+        }
+
         public PlayerEntity(string teamId, string id)
         {
             PartitionKey = teamId;
@@ -46,6 +59,10 @@ Add **WindowsAzure.Storage** NuGet to **WebApp** project.
         public string Club { get; set; }
         public int Goals { get; set; }
         public string Thumbnail { get; set; }
+        public string PartitionKey { get; set; }
+        public string RowKey { get; set; }
+        public DateTimeOffset? Timestamp { get; set; }
+        public ETag ETag { get; set; }
     }
 
 Open DevController and modify `MapPlayer` and `MapTeam` methods replacing `dynamic` as a return value with `PlayerEntity` and `TeamEntity`
@@ -64,7 +81,7 @@ Open DevController and modify `MapPlayer` and `MapTeam` methods replacing `dynam
 
     private TeamEntity MapTeam(Team team)
     {
-        return new TeamEntity(2018.ToString(), team.Name.Replace(" ", ""))
+        return new TeamEntity(2022.ToString(), team.Name.Replace(" ", ""))
         {
             Flag = team.Flag,
             Name = team.Name,
@@ -74,50 +91,48 @@ Open DevController and modify `MapPlayer` and `MapTeam` methods replacing `dynam
  
 Open `TeamsRepository` and add following method
 
-    private CloudTableClient GetClient()
-    {
-        CloudStorageAccount storageAccount = CloudStorageAccount.Parse(ConfigurationManager.AppSettings["storageConnectionString"]);
-        return storageAccount.CreateCloudTableClient();
-    }
+	private TableServiceClient GetServiceClient()
+	{
+		var serviceClient = new TableServiceClient(GlobalSecrets.StorageAccountConnectionString);
+		return serviceClient;
+	}
+
 
 Implement `StoreTeams` and `StorePlayers` methods:
 
-        public async Task StoreTeams(IEnumerable<TeamEntity> teams)
-        {
-            var tableClient = GetClient();
-            CloudTable table = tableClient.GetTableReference("teams");
+	public async Task StoreTeams(IEnumerable<TeamEntity> teams)
+	{
+		var tableClient = GetServiceClient();
+		var table = tableClient.GetTableClient("teams");
+		await table.CreateIfNotExistsAsync();
 
-            await table.CreateIfNotExistsAsync();
+		var transactionActions = new List<TableTransactionAction>();
 
-            TableBatchOperation batchOperation = new TableBatchOperation();
+		foreach (var team in teams)
+		{
+			transactionActions.Add(new TableTransactionAction(TableTransactionActionType.UpdateReplace, team));
+		}
 
-            foreach(var team in teams)
-            {
-                batchOperation.Insert(team);
-            }
+		await table.SubmitTransactionAsync(transactionActions);
+	}
 
-            table.ExecuteBatch(batchOperation);
-        }
+	public async Task StorePlayers(IEnumerable<PlayerEntity> players)
+	{
+		var tableClient = GetServiceClient();
+		var table = tableClient.GetTableClient("players");
 
-        public async Task StorePlayers(IEnumerable<PlayerEntity> players)
-        {
-            var tableClient = GetClient();
-            CloudTable table = tableClient.GetTableReference("players");
+		await table.CreateIfNotExistsAsync();            
 
-            await table.CreateIfNotExistsAsync();            
-
-            foreach (var group in players.GroupBy(p => p.PartitionKey))
-            {
-                foreach(var player in group)
-                {
-                    TableBatchOperation batchOperation = new TableBatchOperation();
-                    batchOperation.Insert(player);
-                    table.ExecuteBatch(batchOperation);
-                }                
-            }            
-        }
-
-Open Azure Portal and navigate to storage account, open `Access keys` section and copy one of Connection Strings. Then paste it into AppSettings under `storageConnectionString` key.
+		foreach (var group in players.GroupBy(p => p.PartitionKey))
+		{
+			var transactionActions = new List<TableTransactionAction>();
+			foreach (var player in group)
+			{
+				transactionActions.Add(new TableTransactionAction(TableTransactionActionType.Add, player));
+			}
+			await table.SubmitTransactionAsync(transactionActions);
+		}            
+	}
 
 Deploy your Web app to Azure. Enter /Dev url and click `Fill Azure Table Storage` 
 
@@ -140,40 +155,23 @@ Run the application and observe the data flow.
 
 Open `TeamsRepository.cs` and implement two missing methods:
 
-    public IEnumerable<TeamEntity> FetchTeams()
-    {
-        var tableClient = GetClient();
-        CloudTable table = tableClient.GetTableReference("teams");
-        var query = new TableQuery<TeamEntity>();
-        return table.ExecuteQuery(query).OrderBy(f => f.Group);
-    }
+	public IEnumerable<TeamEntity> FetchTeams()
+	{
+		var tableClient = GetServiceClient();
+		var table = tableClient.GetTableClient("teams");
+		return table.Query<TeamEntity>().OrderBy(f => f.Group);
+	}
 
-    public IEnumerable<PlayerEntity> FetchPlayers(string teamId)
-    {
-        var tableClient = GetClient();
-        CloudTable table = tableClient.GetTableReference("players");
-        var query = new TableQuery<PlayerEntity>()
-                            .Where(TableQuery.GenerateFilterCondition(nameof(PlayerEntity.PartitionKey), QueryComparisons.Equal, teamId));
-        return table.ExecuteQuery(query).OrderBy(f => f.Number);
-    }
+	public IEnumerable<PlayerEntity> FetchPlayers(string teamId)
+	{
+		var tableClient = GetServiceClient();
+		var table = tableClient.GetTableClient("players");
+
+		var result = table.Query<PlayerEntity>(p => p.PartitionKey == teamId).OrderBy(f => f.Number);
+		return result;
+	}
 
 Deploy your Web App. 
-
-## Bing Search API
-
-`git checkout storage-images-api`
-
-Open Azure Portal and Navigate to your Resource Group. Add New Resource.
-
-Type in `Bing Search` and choose `Bing Search v7`. Create resource choosing S3 pricing tier.
-
-![](https://image.ibb.co/mfG1xn/image.png)
-
-Open `Keys` tab, copy first key and paste it into appSettings as `bingImagesSearchKey` and in `Application Settings` of your Web App.
-
-Run the application, browse player profiles.
-
-Open Bing API resource, observe `Monitoring` diagrams
 
 ## Azure Blob Storage
 
@@ -183,53 +181,49 @@ Open `PlayersService.cs` and analyze `GetPlayerImages` method. Try to implement 
 
 Open `BinaryFilesRepository` and add following method:
 
-    private CloudBlobClient GetBlobStorageClient()
-    {
-       CloudStorageAccount storageAccount = CloudStorageAccount.Parse(ConfigurationManager.AppSettings["storageConnectionString"]);
-       return storageAccount.CreateCloudBlobClient();
-    }
+	private BlobServiceClient GetBlobserviceClient()
+	{
+		var serviceClient = new BlobServiceClient(GlobalSecrets.StorageAccountConnectionString);
+		return serviceClient;
+	}
 
 Implement `SaveBlob` method:
 
-    public void SaveBlob(string containerName, string fileName, byte[] bytes)
-    {
-        var cloudBlobClient = GetBlobStorageClient();
-        var container = $"{containerName}-{fileName}".ToLower();
-        var cloudBlobContainer = cloudBlobClient.GetContainerReference(container);
-        cloudBlobContainer.CreateIfNotExists();
-
-        BlobContainerPermissions permissions = new BlobContainerPermissions
-        {
-            PublicAccess = BlobContainerPublicAccessType.Blob
-        };
-        cloudBlobContainer.SetPermissions(permissions);
-
-        CloudBlockBlob cloudBlockBlob = cloudBlobContainer.GetBlockBlobReference(Guid.NewGuid().ToString() + ".png");
-
-        using (var stream = new MemoryStream(bytes, writable: false))
-        {
-            cloudBlockBlob.UploadFromStream(stream);
-        }            
-    }
+	public string SaveBlob(string containerName, string fileName, byte[] bytes)
+	{
+		var serviceClient = GetBlobserviceClient();
+		var container = $"{containerName}-{fileName}".ToLower();
+		var blobContainerClient = serviceClient.GetBlobContainerClient(container);
+		blobContainerClient.CreateIfNotExists();
+		blobContainerClient.SetAccessPolicy(Azure.Storage.Blobs.Models.PublicAccessType.Blob);
+		var blobClient = blobContainerClient.GetBlobClient(Guid.NewGuid().ToString() + ".png");
+		using (var stream = new MemoryStream(bytes, writable: false))
+		{
+			blobClient.Upload(stream);
+			return blobClient.Uri.AbsoluteUri;
+		}          
+	}
 
 Try to run the application and open few player profiles. Open Storage Explorer. Locate your blobs. Click on Properties tab. Copy the URL and try to open it in the browser.
 
 Implement missing repository methods:
 
-    public bool AnyFileExists(string containerName, string fileName)
-    {
-        var cloudBlobClient = GetBlobStorageClient();
-        var container = $"{containerName}-{fileName}".ToLower();
-        var cloudBlobContainer = cloudBlobClient.GetContainerReference(container);
-        return cloudBlobContainer.Exists();
-    }
+	public bool AnyFileExists(string containerName, string fileName)
+	{
+		var serviceClient = GetBlobserviceClient();
+		var container = $"{containerName}-{fileName}".ToLower();
+		var blobContainerClient = serviceClient.GetBlobContainerClient(container);
+		return blobContainerClient.Exists();
+	}
 
-    public List<string> GetBlobUrls(string containerName, string fileName)
-    {
-        var cloudBlobClient = GetBlobStorageClient();
-        var container = $"{containerName}-{fileName}".ToLower();
-        var cloudBlobContainer = cloudBlobClient.GetContainerReference(container);
-        return cloudBlobContainer.ListBlobs().Select(b => b.Uri.ToString()).ToList();
-    }
+	public List<string> GetBlobUrls(string containerName, string fileName)
+	{
+		var serviceClient = GetBlobserviceClient();
+		var container = $"{containerName}-{fileName}".ToLower();
+		var blobContainerClient = serviceClient.GetBlobContainerClient(container);
+		return blobContainerClient.GetBlobs()
+			.Select(b => blobContainerClient.GetBlobClient(b.Name).Uri.ToString())
+			.ToList();
+	}
 
 Open Azure Portal and browse Storage account metrics.
