@@ -1,9 +1,7 @@
-## Available tags
-`storage-add-data-to-tables` `storage-read-data` `storage-images-api` `storage-blobs`
+## Checkout branch
+`git checkout feature/azure-storage`
 
 ## Azure Table Storage Basics
-
-`git checkout storage-add-data-to-tables`
 
 Add **Azure.Data.Tables** NuGet to **WebApp** project.
 
@@ -138,8 +136,6 @@ Expan tables and browse the data. Try to find:
 
 ## Azure Table Storage Basics (2)
 
-`git checkout storage-read-data`
-
 Make sure to restore all Nuget Packages
 
 Run the application and observe the data flow. 
@@ -165,8 +161,6 @@ Open `TeamsRepository.cs` and implement two missing methods:
 Deploy your Web App. 
 
 ## Azure Blob Storage
-
-`git checkout storage-blobs`
 
 Open `PlayersService.cs` and analyze `GetPlayerImages` method. Try to implement all empty methods used there.
 
