@@ -19,8 +19,6 @@ In the Visual Studio 2022 right click the WebApp project and select "Publish..."
 ![](https://user-images.githubusercontent.com/7040799/174670129-cc0eabc1-a31e-4db6-ab0e-83f4eeade848.png)
 ![](https://user-images.githubusercontent.com/7040799/174670131-a97bfa27-f6a6-4308-8aa7-9e93856880c2.png)
 
-When you are finished, click **Publish** button at the top right corner. After a while it should open web browser with the app you just deployed.
-
 ## Alerts
 
 `git checkout web-app-alerts`
