@@ -89,16 +89,7 @@ Open DevController and modify `MapPlayer` and `MapTeam` methods replacing `dynam
         };
     }
  
-Open `TeamsRepository` and add following method
-
-	private TableServiceClient GetServiceClient()
-	{
-		var serviceClient = new TableServiceClient(GlobalSecrets.StorageAccountConnectionString);
-		return serviceClient;
-	}
-
-
-Implement `StoreTeams` and `StorePlayers` methods:
+Open `TeamsRepository`, implement `StoreTeams` and `StorePlayers` methods:
 
 	public async Task StoreTeams(IEnumerable<TeamEntity> teams)
 	{
