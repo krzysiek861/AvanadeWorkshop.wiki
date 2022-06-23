@@ -1,3 +1,7 @@
+## Checkout branch
+
+`git checkout feature/web-app`
+
 ## Configure application settings
 
 1. Web.config (WebApp project)
@@ -21,8 +25,6 @@ In the Visual Studio 2022 right click the WebApp project and select "Publish..."
 
 ## Alerts
 
-`git checkout web-app-alerts`
-
 Open `Web.config` file and observe `system.webServer` section.
 
 Open `Alerts` tab for Web App.
@@ -40,8 +42,6 @@ Navigate back to alerts tab. Observe the results.
 You should be able to see that the event has happened.
 
 ## Scaling (optional)
-
-`git checkout web-app-scaling`
 
 Run the app locally and observe footer value. 
 
@@ -79,8 +79,6 @@ Add two autoscaling rules:
 NOTE: use `+ Add a scale condition` on the bottom for each rule
 
 ## Working with App Settings
-
-`git checkout web-app-settings`
 
 Observe `web.config` `appSettings` section and `_Layout.html` file. 
 
