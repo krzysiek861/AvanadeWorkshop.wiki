@@ -95,7 +95,7 @@ In order to preview your template you can also add the following json to the **T
 
 ## Consume message and send an email
 
-Add this code to **Topics** project, Functions.cs
+Add this code to **Avanade.AzureWorkshop.Topics** project, Functions.cs
 
         private const string NewsletterTriggerName = "Newsletter";
 
@@ -108,7 +108,7 @@ Add this code to **Topics** project, Functions.cs
             });
         }
 
-Open **SendgridService** from Services directory. Put your email (from and to) and the template id (mentioned in previous step).
+Open **SendgridService** from Services directory. Put your email (from and to) and the template id (mentioned in the previous step).
 
     public class SendgridService
     {
@@ -144,7 +144,7 @@ Open **SendgridService** from Services directory. Put your email (from and to) a
         }
     }
 
-Create NewsletterService in BusinessLogic.
+Create the **NewsletterService** in the BusinessLogic directory.
 
     public class NewsletterService
     {
@@ -161,16 +161,10 @@ Create NewsletterService in BusinessLogic.
         }
     }
 
-Register new services in Autofac for both, **WepApp** and **Topics**. Look for Global.asax.cs and IocConfig.cs files.
+Register the new service in Autofac for both, **WepApp** and **Topics**. Look for Global.asax.cs and IocConfig.cs files.
 
-            builder.RegisterType<GamesService>();
-            builder.RegisterType<TeamsService>();
-            builder.RegisterType<PlayersService>();
-            builder.RegisterType<SendgridService>();
-            builder.RegisterType<NewsletterService>();
-            builder.RegisterType<TeamsRepository>();
-            builder.RegisterType<ImagesService>();
-            builder.RegisterType<BinaryFilesRepository>();
+        builder.RegisterType<NewsletterService>();
+
 
 Redeploy the app.
 
