@@ -1,5 +1,5 @@
 ## Checkout branch
-`git checkout feature/azure-storage`
+If you wish to start from this step, you can checkout the following branch: `git checkout feature/azure-storage`
 
 ## Azure Table Storage Basics
 
