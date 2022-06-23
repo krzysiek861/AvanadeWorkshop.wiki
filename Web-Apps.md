@@ -47,7 +47,7 @@ You should be able to see that the event has happened.
 
 ## Scaling (optional)
 
-Run the app locally and observe footer value. 
+Run the app locally (requires "az login" command in Power Shell, leave console open) and observe footer value. 
 
 Deploy your application and observe footer value.
 
