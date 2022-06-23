@@ -12,13 +12,73 @@ It is a time to add a web job to the project. Right click on **WebApp** project 
 
 ![](https://i.ibb.co/RcbRhM8/bindings.png)
 
-It would be better if you add NuGet packages by managing them in the whole solution context, so you are sure, that all packages are at the same version across all projects. Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Avanade.AzureWorkshop.Topics** project.
+It would be better if you add NuGet packages by managing them in the whole solution context, so you are sure, that all packages are at the same version across all projects.
 
-![](https://image.ibb.co/hKzhVH/install_servicebus.png)
+- Autofac 6.4.0
+- Azure.Messaging.ServiceBus 7.8.1
+- Azure.Security.KeyVault.Secrets 4.3.0
+- Microsoft.Azure.KeyVault.Core 3.0.5
+- Microsoft.Azure.WebJobs.Extensions 4.0.1
+- Microsoft.Azure.WebJobs.Extensions.ServiceBus 5.5.1
+- Microsoft.Extensions.Configuration 6.0.1
+- Microsoft.Extensions.Configuration.EnvironmentVariables 6.0.1
+- Microsoft.Extensions.Configuration.UserSecrets 6.0.1
+- Microsoft.Extensions.Hosting 6.0.1
+- Microsoft.Extensions.Logging 6.0.0
+- Microsoft.Extensions.Logging.Configuration 6.0.0
+- Microsoft.Identity.Client.Extensions.Msal 2.21.0
+- Newtonsoft.Json 13.0.1
 
-**Important!** Check if other packages such as `Newtonsoft.Json` and `WindowsAzure.Storage` are at same versions across other projects. To do so, right click on the solution, then go to "Manage NuGet Packages for solution..."
+Add reference to **Avanade.AzureWorkshop.WebApp**.
 
-![](https://image.ibb.co/fn4VSS/Newtonsoft.png)![](https://image.ibb.co/hDuVSS/Windows_Azure_Storage.png)![](https://i.imgur.com/0scCklo.png)
+
+Create a new class **IocConfig** in the main project directory and add this content:
+
+
+    public class IocConfig
+    {
+        private static IContainer _container;
+
+        public IocConfig()
+        {
+            var builder = new ContainerBuilder();
+
+            builder.RegisterType<GamesService>();
+            builder.RegisterType<PlayersService>();
+            builder.RegisterType<TeamsRepository>();
+            builder.RegisterType<ImagesService>();
+            builder.RegisterType<BinaryFilesRepository>();
+            builder.RegisterType<SendgridService>();
+            builder.RegisterType<TelemetryService>();
+
+            _container = builder.Build();
+        }
+
+        public IContainer GetConfiguredContainer()
+        {
+            return _container;
+        }
+    }
+
+
+Create a new class **DelayedConfigurationSource** in the main project directory and add this content:
+
+    public class DelayedConfigurationSource : IConfigurationSource
+    {
+        private IConfigurationProvider Provider { get; } = new DelayedConfigurationProvider();
+        public IConfigurationProvider Build(IConfigurationBuilder builder) => Provider;
+        public void Set(string key, string value) => Provider.Set(key, value);
+
+        private class DelayedConfigurationProvider : ConfigurationProvider
+        {
+            public override void Set(string key, string value)
+            {
+                base.Set(key, value);
+                OnReload();
+            }
+        }
+    }
+
 
 Paste the following code to **Program.cs** file:
 
@@ -107,7 +167,7 @@ And the following code to **Functions.cs** file:
         }
     }
 
-Add reference to **Avanade.AzureWorkshop.WebApp**, check if all compiles and publish the app. At this point you should be able to consume messages.
+Check if all compiles and publish the app. At this point you should be able to consume messages.
 
 **STOP!!!**, a task for you! Using Storage Explorer, create a **games** table.
 
