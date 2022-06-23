@@ -1,30 +1,14 @@
-## Available tags
-`service-bus-send-message` `service-bus-process-message`
+## Checkout branch
+If you wish to start from this step, you can checkout the following branch:
+`git checkout feature/service-bus`
 
-## Azure Service Bus send message and add webjob
+## Azure Service Bus send message and add a web job
 
-`git checkout service-bus-send-message`
-
-Populate values of these keys in application settings in Azure Portal. All settings except **serviceBusSharedAccessKeyValue** should have already been set as they come from ARM templete. If you want to run your app locally you have to populate all of them in **Web.config**.
-
-`<add key="serviceBusScheme" value="sb" />`
-
-`<add key="serviceBusServiceName" value="NAME_OF_SERVICE_BUS_RESOURCE_ALREADY_HERE" />`
-
-`<add key="serviceBusSharedAccessKeyName" value="RootManageSharedAccessKey" />`
-
-`<add key="serviceBusSharedAccessKeyValue" value="PASTE_RootManageSharedAccessKey_HERE" />`
-
-Get missing values from Azure Portal. Click on the Service Bus resource, go to "Shared access policies" and copy one of the keys.
-
-![](https://image.ibb.co/nmEPAH/servicebus_keys.png)
-
-
-Now it is time to add a web job to the project. Right click on **WebApp** project and add **New Azure WebJob Project**.
+It is a time to add a web job to the project. Right click on **WebApp** project and add **New Azure WebJob Project**.
 
 ![](https://image.ibb.co/eD1J4c/add_webjob.png)
 
-**Important!** Make sure that newly created project is in the same .Net Framework version. They should be for instance 4.5.2 like in our example:
+**Important!** Make sure that newly created project is in the same .Net Framework version. They should be for instance 4.8 like in our example:
 
 ![](https://image.ibb.co/eXdX7S/web_App_Version.png)![](https://image.ibb.co/d7XEMn/topic_Version.png)
 
@@ -36,34 +20,85 @@ It would be better if you add NuGet packages by managing them in whole solution 
 
 ![](https://image.ibb.co/fn4VSS/Newtonsoft.png)![](https://image.ibb.co/hDuVSS/Windows_Azure_Storage.png)![](https://i.imgur.com/0scCklo.png)
 
-Paste the following code to Program.cs file:
+Paste the following code to **Program.cs** file:
 
     internal class Program
     {
-        private static void Main()
+        public static IContainer Container { get; private set; }
+
+        static async Task Main()
         { 
-            var config = new JobHostConfiguration();
-            config.UseServiceBus();
-            var host = new JobHost(config);
-            // The following code ensures that the WebJob will be running continuously
-            host.RunAndBlock();
+            var container = new IocConfig();
+            Container = container.GetConfiguredContainer();
+
+            var delayedConfigurationSource = new DelayedConfigurationSource();
+
+            var builder = new HostBuilder()
+                .ConfigureHostConfiguration(configurationBuilder =>
+                {
+                    configurationBuilder.Add(delayedConfigurationSource);
+                });
+            builder.UseEnvironment(Environments.Development);
+            builder.ConfigureLogging((context, b) =>
+            {
+                b.AddConsole();
+            });
+            builder.ConfigureWebJobs(b =>
+            {
+                b.AddAzureStorageCoreServices();
+                b.AddServiceBus();
+            });
+            var host = builder.Build();
+            using (host)
+            {
+                var manager = new SecretsManager();
+                manager.Initialize();
+
+                delayedConfigurationSource.Set("ConnectionStrings:AzureWebJobsServiceBus", GlobalSecrets.ServiceBusConnectionString);
+                delayedConfigurationSource.Set("ConnectionStrings:AzureWebJobsDashboard", GlobalSecrets.StorageAccountConnectionString);
+                delayedConfigurationSource.Set("ConnectionStrings:AzureWebJobsStorage", GlobalSecrets.StorageAccountConnectionString);
+
+                await host.RunAsync().ConfigureAwait(false);
+            }
         }
     }
 
-And the following code to Functions.cs file:
+And the following code to **Functions.cs** file:
 
     public class Functions
     {
         private const string SubscriptionName = "webjobssubscription";
 
-        public async Task ProcessGameMessage([ServiceBusTrigger(nameof(GameMessageModel), SubscriptionName)] GameMessageModel message, TextWriter textWriter)
+        public async Task ProcessGameMessage([ServiceBusTrigger(nameof(GameMessageModel), SubscriptionName, Connection = "AzureWebJobsServiceBus")] GameMessageModel message, TextWriter textWriter)
         {
-            await ProcessTopic(message, textWriter);
+            await ProcessMessage(textWriter, message, async (scope, model) =>
+            {
+                var gamesService = scope.Resolve<GamesService>();
+                var telemetryService = scope.Resolve<TelemetryService>();
+                await gamesService.SaveGameResult(message);
+                await WriteMessage(message.CorrelationId, textWriter);
+                telemetryService.Log("Succesfully saved game result", message.CorrelationId);
+            });
         }
 
-        private async Task ProcessTopic<TTopic>(TTopic message, TextWriter textWriter) where TTopic : BaseMessageModel
+        private static async Task ProcessMessage<TMessage>(TextWriter textWriter, TMessage message, Func<ILifetimeScope, TMessage, Task> action)
+            where TMessage : BaseMessageModel
         {
-            await WriteMessage($"Processing topic message {typeof(TTopic).Name}. Body: {JsonConvert.SerializeObject(message)}", textWriter);
+            using (var scope = Program.Container.BeginLifetimeScope())
+            {
+                await WriteMessage($"Processing topic message {typeof(TMessage).Name}. Body: {JsonConvert.SerializeObject(message)}", textWriter);
+
+                try
+                {
+                    await action(scope, message);
+                }
+                catch (Exception ex)
+                {
+                    textWriter.WriteLine($"Unexpected error {ex.Message} {ex.StackTrace} {ex.InnerException}");
+                    throw;
+                }
+
+            }
         }
 
         private static async Task WriteMessage(string message, TextWriter writer)
