@@ -23,6 +23,8 @@ In the Visual Studio 2022 right click the WebApp project and select "Publish..."
 ![](https://user-images.githubusercontent.com/7040799/174670129-cc0eabc1-a31e-4db6-ab0e-83f4eeade848.png)
 ![](https://user-images.githubusercontent.com/7040799/174670131-a97bfa27-f6a6-4308-8aa7-9e93856880c2.png)
 
+When the publish configuration is complete, the Publish button is available in the right top corner. Don't be shy and click it ;) Once the deployment is finished the browser tab should open with the app you just deployed.
+
 ## Alerts
 
 Open `Web.config` file and observe `system.webServer` section.
