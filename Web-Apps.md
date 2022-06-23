@@ -1,6 +1,6 @@
 ## Checkout branch
 
-`git checkout feature/web-app`
+If you wish to start from this step, you can checkout the following branch: `git checkout feature/web-app`
 
 ## Configure application settings
 
