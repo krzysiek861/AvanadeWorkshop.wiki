@@ -99,7 +99,7 @@ Add this code to **Topics** project, Functions.cs
 
         private const string NewsletterTriggerName = "Newsletter";
 
-        public async Task ProcessNewsletter([ServiceBusTrigger(NewsletterTriggerName, SubscriptionName)] BrokeredMessage message, TextWriter textWriter)
+        public async Task ProcessNewsletter([ServiceBusTrigger(NewsletterTriggerName, SubscriptionName, Connection = "AzureWebJobsServiceBus")] ServiceBusReceivedMessage message, TextWriter textWriter)
         {
             await ProcessMessage(textWriter, new BaseMessageModel(), async (scope, model) =>
             {
