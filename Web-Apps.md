@@ -1,6 +1,8 @@
 ## Checkout branch
 
-If you wish to start from this step, you can checkout the following branch: `git checkout feature/web-app`
+`git checkout feature/web-app`
+
+This is a starter branch for the workshop.
 
 ## Configure application settings
 
