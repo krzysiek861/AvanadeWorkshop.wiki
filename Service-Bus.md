@@ -111,13 +111,9 @@ Add reference to **Avanade.AzureWorkshop.WebApp**, check if all compiles and pub
 
 **STOP!!!**, a task for you! Using Storage Explorer, create a **games** table.
 
-Now, you can play a game, simply click "play a game" link under group stadings. Open Web Jobs logs to check if the message has arrived.
+Now, you can play a game, simply click "play a game" link under group stadings. Open Web Jobs logs to check logs.
 
 ![](https://image.ibb.co/nnZp47/webJobs.png)
-
-You should be able to see which group has played a game.
-
-![](https://image.ibb.co/kKwmj7/web_Jobs_Logs.png)
 
 At this commit you get a logic that saves played game when the message is processed. Play some games, analyze the code and see which teams advance to the next stage of championships.
 
