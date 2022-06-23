@@ -10,9 +10,9 @@ It is a time to add a web job to the project. Right click on **WebApp** project 
 
 **Important!** Make sure that newly created project is in the same .Net Framework version. They should be for instance 4.8 like in our example:
 
-![](https://image.ibb.co/eXdX7S/web_App_Version.png)![](https://image.ibb.co/d7XEMn/topic_Version.png)
+![](https://i.ibb.co/RcbRhM8/bindings.png)
 
-It would be better if you add NuGet packages by managing them in whole solution context, so you are sure all packages are at the same version across all projects. Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Topics** project.
+It would be better if you add NuGet packages by managing them in the whole solution context, so you are sure, that all packages are at the same version across all projects. Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Avanade.AzureWorkshop.Topics** project.
 
 ![](https://image.ibb.co/hKzhVH/install_servicebus.png)
 
