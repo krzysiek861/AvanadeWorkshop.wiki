@@ -1,6 +1,8 @@
-## Available tags
+## Checkout branch
 
-`rm-template`
+`git checkout feature/web-app`
+
+This is a starter branch for the workshop.
 
 ## Deployment
 
