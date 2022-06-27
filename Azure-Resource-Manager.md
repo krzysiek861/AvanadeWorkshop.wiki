@@ -12,7 +12,7 @@ Open **azuredeploy.parameters.json** file and edit line 6. Set some custom value
 
 Open PowerShell window from the following directory:
 
-`\avanade-azure-workshop\src\Avanade.AzureWorkshop\Avanade.AzureWorkshop.ResourceGroup`.
+`\AvanadeWorkshop\src\Avanade.AzureWorkshop.ResourceGroup`.
 
 Type:
 
