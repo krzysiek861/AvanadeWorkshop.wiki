@@ -7,6 +7,7 @@ Enter [Credit For Visual Studio Subscribers](https://azure.microsoft.com/en-us/p
 ## Which Visual Studio version do I need for the Workshop ?
 
 You need Visual Studio 2022 with [Azure SDK](https://azure.microsoft.com/en-us/downloads/) installed.
+
 Install Azure CLI, version **2.36.0**, not newer.
 
 ## Azure Active Directory
