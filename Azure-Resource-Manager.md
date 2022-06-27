@@ -6,8 +6,6 @@ This is a starter branch for the workshop.
 
 ## Deployment
 
-`git checkout rm-template`
-
 Open **azuredeploy.parameters.json** file and edit line 6. Set some custom value of the parameter avanadeAppEnvironment. The parameter should be at least 3 characters long. The value should be unique among learners, perhaps you can use your nickname.
 
 ![Code](https://image.ibb.co/bResCn/code.png)
