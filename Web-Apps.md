@@ -48,7 +48,7 @@ Deploy your application and observe footer value.
 
 Observe the footer
 
-Open `Application settings` and switch Platform to 32-bit and turn off 'Always On` setting
+Open `App Service --> Settings --> Configuration --> General Settings` and switch Platform to 32-bit and turn off 'Always On` setting
 
 Go to `Scale up (App Service plan)` tab and choose `Dev/test: Shared infrastructure` tier.
 
