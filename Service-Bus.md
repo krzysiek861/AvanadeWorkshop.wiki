@@ -167,9 +167,13 @@ And the following code to **Functions.cs** file:
         }
     }
 
-Check if all compiles and publish the app. At this point you should be able to consume messages.
+## Configure application settings
 
-**STOP!!!**, a task for you! Using Storage Explorer, create a **games** table.
+App.config (**Topics** project)
+> Copy your KeyVault URI and paste it to the KeyVaultUri app setting.
+> ![](https://user-images.githubusercontent.com/7040799/174672808-c66e9bdf-7b59-4980-b07e-3ec9556a7315.PNG)
+
+Check if all compiles and publish the app. At this point you should be able to consume messages.
 
 Now, you can play a game, simply click "play a game" link under group stadings. Open Web Jobs logs to check logs.
 
