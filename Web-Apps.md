@@ -11,11 +11,6 @@ This is a starter branch for the workshop.
 > Copy your KeyVault URI and paste it to the KeyVaultUri app setting.
 > ![](https://user-images.githubusercontent.com/7040799/174672807-233bfe1e-423f-4aa4-ac66-d7d6bc89df05.PNG)
 
-2. App.config (Topics project)
-> Do the same here.
-> ![](https://user-images.githubusercontent.com/7040799/174672808-c66e9bdf-7b59-4980-b07e-3ec9556a7315.PNG)
-
-
 ## Deployment
 
 In the Visual Studio 2022 right click the WebApp project and select "Publish..." option. Follow the configuration wizard to generate your publish profile.
