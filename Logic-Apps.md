@@ -211,3 +211,6 @@ You can always check web job logs. Open web app and find **WebJobs**. Click **Lo
 
 ![](https://i.ibb.co/gTY6gt8/webjob1.png)
 
+## Obstacles
+
+If you do not receive e-mails, please go to [https://security.microsoft.com/](https://security.microsoft.com/) and release messages that are on quarantine.
