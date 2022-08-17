@@ -1,5 +1,5 @@
-## Checkout branch
-If you wish to start from this step, you can checkout the following branch:
+## Checkout branch (optional)
+You can continue working on the branch where you currently are. In case of difficulties, you can start from the following branch:
 `git checkout feature/logic-apps`
 
 ## Configure Sendgrid.
