@@ -180,13 +180,14 @@ App.config (**Topics** project)
 
 You should add whole **appSettings** section.
 
-  <appSettings>
-    <add key="KeyVaultUri" value="https://xyzavanadekeyvault.vault.azure.net/" />
+```xml
+<appSettings>
+    <add key="KeyVaultUri" value="" />
     <add key="StorageConnStrSecretName" value="storageConnectionString" />
     <add key="ServiceBusConnStrSecretName" value="serviceBusConnectionString" />
     <add key="SendgridApiKeySecretName" value="sendgridApiKey" />
-  </appSettings>
-
+</appSettings>
+```
 
 Check if all compiles and publish the app. At this point you should be able to consume messages.
 
