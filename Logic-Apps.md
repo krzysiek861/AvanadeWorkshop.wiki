@@ -191,7 +191,7 @@ We will use visual designer to add steps to the workflow. Click "Recurrence".
 
 ![](https://i.ibb.co/y0t5nvQ/logicapp3.png)
 
-The workflow will be run every 2 minutes (you can set any other interval).
+The workflow will be run every **5** minutes (you can set any other interval, in the picture you can see 2 minutes).
 
 ![](https://i.ibb.co/G0KZfSR/Work4.png)
 
