@@ -111,20 +111,10 @@ Install necessary packages. You can copy the following content to the **packages
   ```
 </details>
 
-- Autofac 6.4.0
-- Azure.Messaging.ServiceBus 7.8.1
-- Azure.Security.KeyVault.Secrets 4.3.0
-- Microsoft.Azure.KeyVault.Core 3.0.5
-- Microsoft.Azure.WebJobs.Extensions 4.0.1
-- Microsoft.Azure.WebJobs.Extensions.ServiceBus 5.5.1
-- Microsoft.Extensions.Configuration 6.0.1
-- Microsoft.Extensions.Configuration.EnvironmentVariables 6.0.1
-- Microsoft.Extensions.Configuration.UserSecrets 6.0.1
-- Microsoft.Extensions.Hosting 6.0.1
-- Microsoft.Extensions.Logging 6.0.0
-- Microsoft.Extensions.Logging.Configuration 6.0.0
-- Microsoft.Identity.Client.Extensions.Msal 2.21.0
-- Newtonsoft.Json 13.0.1
+Open the console in Visual Studio using the **Tools** > **NuGet Package Manager** > **Package Manager Console** and run the command:
+```
+Update-Package -ProjectName 'Avanade.AzureWorkshop.Topics' -Reinstall
+```
 
 Add reference to **Avanade.AzureWorkshop.WebApp**.
 
