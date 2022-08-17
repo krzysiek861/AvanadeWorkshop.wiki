@@ -201,3 +201,5 @@ At this commit you get a logic that saves played game when the message is proces
 Please check that option `Always On` is set to `On` in application settings.
 
 ![](https://i.ibb.co/NF8bkcj/always-on.png)
+
+If you cannot see new logs, please restart the application.
