@@ -34,6 +34,9 @@ Add reference to **Avanade.AzureWorkshop.WebApp**.
 
 Create a new class **IocConfig** in the main project directory and add this content:
 
+    using Autofac;
+    using Avanade.AzureWorkshop.WebApp.BusinessLogic;
+    using Avanade.AzureWorkshop.WebApp.Services;
 
     public class IocConfig
     {
