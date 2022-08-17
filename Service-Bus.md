@@ -12,15 +12,10 @@ It is a time to add a web job to the project. Right click on **WebApp** project 
 
 ![](https://i.ibb.co/RcbRhM8/bindings.png)
 
-Install
-
+Install necessary packages. You can copy the following content to the **packages.config** file:
 <details>
-  <summary>Click me</summary>
+  <summary>packages.config</summary>
   
-  ### Heading
-  1. Foo
-
-  ### packages.config
   ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <packages>
