@@ -38,31 +38,33 @@ Create a new class **IocConfig** in the main project directory and add this cont
     using Avanade.AzureWorkshop.WebApp.BusinessLogic;
     using Avanade.AzureWorkshop.WebApp.Services;
 
-    public class IocConfig
+    namespace Avanade.AzureWorkshop.Topics
     {
-        private static IContainer _container;
-
-        public IocConfig()
+        public class IocConfig
         {
-            var builder = new ContainerBuilder();
+            private static IContainer _container;
 
-            builder.RegisterType<GamesService>();
-            builder.RegisterType<PlayersService>();
-            builder.RegisterType<TeamsRepository>();
-            builder.RegisterType<ImagesService>();
-            builder.RegisterType<BinaryFilesRepository>();
-            builder.RegisterType<SendgridService>();
-            builder.RegisterType<TelemetryService>();
+            public IocConfig()
+            {
+                var builder = new ContainerBuilder();
 
-            _container = builder.Build();
-        }
+                builder.RegisterType<GamesService>();
+                builder.RegisterType<PlayersService>();
+                builder.RegisterType<TeamsRepository>();
+                builder.RegisterType<ImagesService>();
+                builder.RegisterType<BinaryFilesRepository>();
+                builder.RegisterType<SendgridService>();
+                builder.RegisterType<TelemetryService>();
 
-        public IContainer GetConfiguredContainer()
-        {
-            return _container;
+                _container = builder.Build();
+            }
+
+            public IContainer GetConfiguredContainer()
+            {
+                return _container;
+            }
         }
     }
-
 
 Create a new class **DelayedConfigurationSource** in the main project directory and add this content:
 
