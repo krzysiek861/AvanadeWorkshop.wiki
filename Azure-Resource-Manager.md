@@ -30,6 +30,10 @@ If so, then select one you wish to use:
 
 `az account set --subscription <subscription_id>`
 
+Accept Azure Marketplace image terms to use Twilio Sendgrid:
+
+`az vm image terms accept --publisher "sendgrid" --plan "free-100" --offer "tsg-saas-offer"`
+
 Run template deployment:
 
 `.\deploy.ps1 -ResourceGroupLocation "westeurope" -UploadArtifacts`
