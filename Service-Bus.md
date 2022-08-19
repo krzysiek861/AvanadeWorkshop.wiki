@@ -121,12 +121,16 @@ Add reference to **Avanade.AzureWorkshop.WebApp**.
 
 Create a new class **IocConfig** in the main project directory and add this content:
 
+<details>
+  <summary>using</summary>
+```c
     using Autofac;
     using Avanade.AzureWorkshop.WebApp.BusinessLogic;
     using Avanade.AzureWorkshop.WebApp.Services;
+```
+</details>
 
-    namespace Avanade.AzureWorkshop.Topics
-    {
+
         public class IocConfig
         {
             private static IContainer _container;
@@ -151,7 +155,6 @@ Create a new class **IocConfig** in the main project directory and add this cont
                 return _container;
             }
         }
-    }
 
 Create a new class **DelayedConfigurationSource** in the main project directory and add this content:
 
@@ -175,7 +178,7 @@ Create a new class **DelayedConfigurationSource** in the main project directory 
 Paste the following code to **Program.cs** file:
 <details>
   <summary>using</summary>
-```
+```c
     using Autofac;
     using Avanade.AzureWorkshop.WebApp.Models;
     using Avanade.AzureWorkshop.WebApp.Services;
