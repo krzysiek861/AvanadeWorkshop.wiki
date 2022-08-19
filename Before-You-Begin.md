@@ -6,7 +6,7 @@ Enter [Credit For Visual Studio Subscribers](https://azure.microsoft.com/en-us/p
 
 ## Which Visual Studio version do I need for the Workshop ?
 
-Install [Azure CLI](https://azcliprod.blob.core.windows.net/msi/azure-cli-2.36.0.msi), version **2.36.0**, not newer.
+Install [Azure CLI](https://azcliprod.blob.core.windows.net/msi/azure-cli-2.39.0.msi), version **2.39.0**.
 
 You need Visual Studio 2022 with ASP.NET and Azure workloads.
 
