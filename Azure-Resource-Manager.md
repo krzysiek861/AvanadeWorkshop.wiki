@@ -51,3 +51,7 @@ Go to the KeyVault resource and save it's URL to use in the next section.
 In case of Powershell execution policy error, allow untrusted script to be run:
 
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
+
+In case you created the whole resource group and deleted, the key vault may stay in deleted stayed. Then you have to purge it:
+`az keyvault list-deleted`
+`az keyvault purge --name xyz-avanade-workshop-kv`
