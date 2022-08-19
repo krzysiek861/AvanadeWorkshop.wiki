@@ -173,6 +173,16 @@ Create a new class **DelayedConfigurationSource** in the main project directory 
 
 
 Paste the following code to **Program.cs** file:
+<details>
+  <summary>using</summary>
+
+    using Autofac;
+    using Avanade.AzureWorkshop.WebApp.Models;
+    using Avanade.AzureWorkshop.WebApp.Services;
+    using Microsoft.Extensions.Hosting;
+    using Microsoft.Extensions.Logging;
+    using System.Threading.Tasks;
+<details>
 
     internal class Program
     {
