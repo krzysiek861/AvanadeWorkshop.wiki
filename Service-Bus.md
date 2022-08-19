@@ -123,7 +123,8 @@ Create a new class **IocConfig** in the main project directory and add this cont
 
 <details>
   <summary>using</summary>
-  ```js
+
+  ```c#
     using Autofac;
     using Avanade.AzureWorkshop.WebApp.BusinessLogic;
     using Avanade.AzureWorkshop.WebApp.Services;
@@ -178,7 +179,8 @@ Create a new class **DelayedConfigurationSource** in the main project directory 
 Paste the following code to **Program.cs** file:
 <details>
   <summary>using</summary>
-```js
+
+```C#
     using Autofac;
     using Avanade.AzureWorkshop.WebApp.Models;
     using Avanade.AzureWorkshop.WebApp.Services;
