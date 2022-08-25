@@ -55,3 +55,6 @@ In case of Powershell execution policy error, allow untrusted script to be run:
 In case you created the whole resource group and deleted, the key vault may stay in deleted stayed. Then you have to purge it:
 `az keyvault list-deleted`
 `az keyvault purge --name xyz-avanade-workshop-kv`
+
+You can also manage deleted key vaults through the azure portal
+![](https://user-images.githubusercontent.com/7040799/186646880-a1bc3bbb-084e-4500-9abe-b38046a47a37.png)
