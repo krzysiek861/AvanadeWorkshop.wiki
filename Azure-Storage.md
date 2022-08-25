@@ -128,7 +128,10 @@ Open `TeamsRepository`, implement `StoreTeams` and `StorePlayers` methods:
 		}            
 	}
 
-Deploy your Web app to Azure. Enter /Dev url and click `Fill Azure Table Storage` 
+Deploy your Web app to Azure. Enter /Dev url and click `Fill Azure Table Storage`
+
+**Important!**
+Do not click the link more than once otherwise it will result in duplicates.
 
 ## Azure Storage Explorer
 
@@ -142,8 +145,6 @@ Expan tables and browse the data. Try to find:
 ## Azure Table Storage Basics (2)
 
 Make sure to restore all Nuget Packages
-
-Run the application and observe the data flow. 
 
 Open `TeamsRepository.cs` and implement two missing methods:
 
@@ -163,7 +164,9 @@ Open `TeamsRepository.cs` and implement two missing methods:
 		return result;
 	}
 
-Deploy your Web App. 
+Deploy your Web App.
+
+Run the application and observe the data flow. 
 
 ## Azure Blob Storage
 
