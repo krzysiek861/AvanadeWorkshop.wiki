@@ -28,7 +28,7 @@ Open `Web.config` file and observe `system.webServer` section.
 
 Open `Alerts` tab for Web App.
 
-![](https://image.ibb.co/jVtLv7/image.png)
+![](https://user-images.githubusercontent.com/7040799/186642467-e7e7033f-258a-47f8-bde4-3f644f8a4f6b.png)
 
 Add new alert for Web App (not for App Service Plan) where Data Out is greater than 5MB for the last 5 minutes. 
 
@@ -85,10 +85,15 @@ Deploy your application.
 
 Open 'Application settings` tab.
 
-![](https://image.ibb.co/iAWFCn/image.png)
+![](https://user-images.githubusercontent.com/7040799/186643349-bee5ac5f-10f2-4ea2-a165-f4fe008f3307.png)
 
 Add new entry in `Application settings` section setting key to `githubUrl` and value to your github account homepage.
 
 Save the settings and refresh the page.
 
 You should be navigated to your github homepage when you click the link in page's footer
+
+## Cleanup
+* Make sure you have Production: S1 pricing tier selected `Scale up (App Service Plan)`.
+* Remove any custom scaling rules `Scale out (App Service Plan)`.
+* Set instance count back to 1 `Scale out (App Service Plan)`.
