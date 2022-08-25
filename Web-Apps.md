@@ -1,9 +1,3 @@
-## Checkout branch
-
-`git checkout feature/web-app`
-
-This is a starter branch for the workshop.
-
 ## Configure application settings
 
 1. Web.config (WebApp project)
