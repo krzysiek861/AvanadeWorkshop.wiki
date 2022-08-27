@@ -38,7 +38,7 @@ Run template deployment:
 
 `.\deploy.ps1 -ResourceGroupLocation "westeurope" -UploadArtifacts`
 
-The script should run and new resource groups should be created. One contains script files, the other the resources.
+The script should run and new resource groups should be created. One contains script files, the other one resources.
 
 Once deployment is finished, review all the resources in the [Azure Portal](https://portal.azure.com).
 
