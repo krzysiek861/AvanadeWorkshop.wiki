@@ -118,11 +118,10 @@ Update-Package -ProjectName 'Avanade.AzureWorkshop.Topics' -Reinstall
 
 Add reference to **Avanade.AzureWorkshop.WebApp**.
 
-
 Create a new class **IocConfig** in the main project directory and add this content:
 
 <details>
-  <summary>using</summary>
+  <summary>click here to see usings</summary>
 
   ```c#
     using Autofac;
@@ -178,7 +177,7 @@ Create a new class **DelayedConfigurationSource** in the main project directory 
 
 Paste the following code to **Program.cs** file:
 <details>
-  <summary>using</summary>
+    <summary>click here to see usings</summary>
 
 ```C#
     using Autofac;
