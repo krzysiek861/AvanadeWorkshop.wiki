@@ -128,7 +128,7 @@ Open `TeamsRepository`, implement `StoreTeams` and `StorePlayers` methods:
 		}            
 	}
 
-Deploy your Web app to Azure. Enter /Dev url and click `Fill Azure Table Storage`
+Deploy your Web app to Azure. Enter /Dev url and click `Fill Azure Table Storage`. **Note:** opening /Home controller at this stage will result in errors as some of the methods are not implemented yet.
 
 **Important!**
 Do not click the link more than once otherwise it will result in duplicates.
