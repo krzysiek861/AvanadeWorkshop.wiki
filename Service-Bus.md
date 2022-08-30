@@ -276,10 +276,6 @@ And the following code to **Functions.cs** file:
 
 ## Configure application settings
 
-App.config (**Topics** project)
-> Copy your KeyVault URI and paste it to the KeyVaultUri app setting.
-> ![](https://user-images.githubusercontent.com/7040799/174672808-c66e9bdf-7b59-4980-b07e-3ec9556a7315.PNG)
-
 You should add whole **appSettings** section.
 
 ```xml
@@ -290,6 +286,11 @@ You should add whole **appSettings** section.
     <add key="SendgridApiKeySecretName" value="sendgridApiKey" />
 </appSettings>
 ```
+
+App.config (**Topics** project)
+> Copy your KeyVault URI and paste it to the KeyVaultUri app setting.
+> ![](https://user-images.githubusercontent.com/7040799/174672808-c66e9bdf-7b59-4980-b07e-3ec9556a7315.PNG)
+
 
 Check if all compiles and publish the app. At this point you should be able to consume messages.
 
