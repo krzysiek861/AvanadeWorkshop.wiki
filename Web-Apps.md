@@ -48,7 +48,7 @@ Go to `Scale up (App Service plan)` tab and choose `Dev/test: Shared infrastruct
 
 Refresh the website and observe footer value.
 
-Open `DevController.cs` and then navigate to `/Dev` on your Azure deployment.
+Open `DevController.cs` and then navigate to `/Dev` (sub page URL) on the deployed application. 
 
 Go to `Scale up (App Service plan)` tab and choose `Dev/test: B1` tier.
 
