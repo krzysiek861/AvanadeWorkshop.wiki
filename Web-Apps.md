@@ -26,8 +26,6 @@ Open `Alerts` tab for Web App.
 
 Add new alert for Web App (not for App Service Plan) where Data Out is greater than 5MB for the last 5 minutes. 
 
-Deploy your Web Application.
-
 Try to open `Music` tab and watch the video.
 
 Navigate back to alerts tab. Observe the results.
